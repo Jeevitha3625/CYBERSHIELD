@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Threat Detection | CYBERSHIELD</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Background -->
+    <div class="background-overlay"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <span>CYBERSHIELD</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html" class="active">Detect</a>
+        </nav>
+
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-container">
+
+        <!-- Heading -->
+        <div class="dashboard-heading">
+
+            <div class="security-badge">
+                🔐 THREAT ANALYSIS CENTER
+            </div>
+
+            <h1>
+                Analyze Suspicious
+                <span>Content</span>
+            </h1>
+
+            <p>
+                Check URLs, emails and messages for possible
+                phishing and scam indicators.
+            </p>
+
+        </div>
+
+        <!-- Detection Card -->
+        <section class="detector-card">
+
+            <!-- Detection Type -->
+            <div class="input-group">
+
+                <label>
+                    What do you want to analyze?
+                </label>
+
+                <div class="type-buttons">
+
+                    <button type="button" class="type-button active"
+                        data-type="url" onclick="selectType('url')">
+                        🔗
+                        <span>Website URL</span>
+                    </button>
+
+                    <button type="button" class="type-button"
+                        data-type="email" onclick="selectType('email')">
+                        ✉️
+                        <span>Email</span>
+                    </button>
+
+                    <button type="button" class="type-button"
+                        data-type="message" onclick="selectType('message')">
+                        💬
+                        <span>Message</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Text Input -->
+            <div class="input-group">
+
+                <div class="label-row">
+
+                    <label for="contentInput">
+                        Enter suspicious content
+                    </label>
+
+                    <span id="characterCount">
+                        0 characters
+                    </span>
+
+                </div>
+
+                <textarea
+                    id="contentInput"
+                    placeholder="Paste a suspicious URL, email or message here..."
+                    maxlength="5000"
+                    oninput="updateCharacterCount()">
+                </textarea>
+
+            </div>
+
+            <!-- Analyze Button -->
+            <button id="analyzeButton"
+                class="analyze-button"
+                onclick="analyzeContent()">
+
+                <span id="buttonIcon">🔍</span>
+
+                <span id="buttonText">
+                    Analyze for Threats
+                </span>
+
+            </button>
+
+            <!-- Loading -->
+            <div id="loading"
+                class="loading-container"
+                style="display: none;">
+
+                <div class="loader"></div>
+
+                <p>Analyzing content...</p>
+
+                <span>
+                    Checking suspicious patterns
+                </span>
+
+            </div>
+
+            <!-- Result -->
+            <div id="resultContainer"
+                class="result-container"
+                style="display: none;">
+
+                <!-- Result Header -->
+                <div class="result-header">
+
+                    <div id="resultIcon" class="result-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+
+                        <span class="result-label">
+                            ANALYSIS RESULT
+                        </span>
+
+                        <h2 id="resultTitle">
+                            No Obvious Threat
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- Risk Score -->
+                <div class="risk-section">
+
+                    <div class="risk-top">
+
+                        <span>Risk Score</span>
+
+                        <strong>
+                            <span id="riskScore">0</span>/100
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div id="riskProgress"
+                            class="progress-fill">
+                        </div>
+
+                    </div>
+
+                    <div class="risk-labels">
+                        <span>Safe</span>
+                        <span>Suspicious</span>
+                        <span>Dangerous</span>
+                    </div>
+
+                </div>
+
+                <!-- Result Message -->
+                <div class="result-message">
+
+                    <strong>Security Assessment</strong>
+
+                    <p id="resultMessage">
+                        No major warning signs detected.
+                    </p>
+
+                </div>
+
+                <!-- Indicators -->
+                <div class="indicators-section">
+
+                    <div class="indicators-title">
+                        ⚠️ Detected Indicators
+                    </div>
+
+                    <ul id="indicatorsList">
+                    </ul>
+
+                </div>
+
+                <!-- Scan Again -->
+                <button class="scan-again-button"
+                    onclick="resetDetector()">
+                    🔄 Scan Another
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Safety Tips -->
+        <section class="safety-section">
+
+            <div class="section-heading">
+
+                <span>SECURITY TIPS</span>
+
+                <h2>Stay Safe Online</h2>
+
+            </div>
+
+            <div class="tips-container">
+
+                <div class="tip-card">
+
+                    <div class="tip-icon">🔑</div>
+
+                    <h3>Never Share OTPs</h3>
+
+                    <p>
+                        Legitimate companies will never ask you
+                        to share your OTP or PIN.
+                    </p>
+
+                </div>
+
+                <div class="tip-card">
+
+                    <div class="tip-icon">🔗</div>
+
+                    <h3>Check Links</h3>
+
+                    <p>
+                        Verify the website address before
+                        entering passwords or payment details.
+                    </p>
+
+                </div>
+
+                <div class="tip-card">
+
+                    <div class="tip-icon">🚨</div>
+
+                    <h3>Don't Panic</h3>
+
+                    <p>
+                        Scammers often create urgency to make
+                        you act without thinking.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-logo">
+            🛡️ CYBERSHIELD
+        </div>
+
+        <p>
+            AI-Based Phishing and Scam Detection System
+        </p>
+
+        <p class="copyright">
+            © 2026 CYBERSHIELD. Mini Project.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
