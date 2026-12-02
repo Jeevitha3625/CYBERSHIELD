@@ -202,7 +202,7 @@ async function analyzeContent() {
         // STEP 1: JAVA BACKEND
 
         const response = await fetch(
-            "http://localhost:8080/api/analyze",
+            "https://cybershield-8yju.onrender.com/api/analyze",
             {
                 method: "POST",
 
@@ -343,7 +343,7 @@ async function analyzeContent() {
         if (error instanceof TypeError) {
 
             alert(
-                "Cannot connect to backend. Make sure Spring Boot is running at http://localhost:8080."
+                "Cannot connect to backend. Make sure Spring Boot is running at https://cybershield-8yju.onrender.com."
             );
 
         } else {
@@ -1482,7 +1482,7 @@ document.addEventListener("DOMContentLoaded", function () {
             try {
 
                 const response = await fetch(
-                    "http://localhost:8080/api/auth/login",
+                    "https://cybershield-8yju.onrender.com/api/auth/login",
                     {
                         method: "POST",
                         headers: {
@@ -1642,7 +1642,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/auth/register",
+                "https://cybershield-8yju.onrender.com/api/auth/register",
                 {
                     method: "POST",
                     headers: {
@@ -1825,7 +1825,7 @@ async function analyzeQrContent(content) {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/analyze",
+            "https://cybershield-8yju.onrender.com/api/analyze",
             {
                 method: "POST",
                 headers: {
