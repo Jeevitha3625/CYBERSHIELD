@@ -5,3 +5,10 @@
 *.log
 .vscode/
 .DS_Store
+# CYBERSHIELD local database
+**/data/
+*.mv.db
+*.trace.db
+# Keep original large background images out of Git uploads
+/frontend/dash.png
+/frontend/log.png
